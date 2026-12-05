@@ -6,7 +6,7 @@
 
 struct GetNewsResponse
 {
-  std::vector<NewsItem> data;
+  std::vector<BlitzNewsItem> data;
 
   int page = 1;
   int limit = 20;
