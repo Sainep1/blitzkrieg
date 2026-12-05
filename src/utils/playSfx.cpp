@@ -33,12 +33,12 @@ namespace
   // A custom file when custom sounds are on and it is set, the bundled one otherwise
   std::string getSoundPath(const char *settingKey, const char *bundled)
   {
-    const auto custom = Mod::get()->getSettingValue<std::filesystem::path>(settingKey);
+    const auto custom = Mod::get()->getSettingValue<asp::fs::Path>(settingKey).string();
 
     if (Mod::get()->getSettingValue<bool>("sfx-use-custom-sounds") && !custom.empty())
-      return geode::utils::string::pathToString(custom);
+      return custom;
 
-    return fmt::format("{}/{}", Mod::get()->getResourcesDir(), bundled);
+    return fmt::format("{}/{}", Mod::get()->getResourcesDir().string(), bundled);
   }
 }
 

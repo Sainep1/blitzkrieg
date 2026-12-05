@@ -1,4 +1,5 @@
 #include "WhiteListExport.hpp"
+#include "../../../../../utils/paths.hpp"
 
 WhiteListExport *WhiteListExport::create(std::vector<Profile> const &profiles)
 {
@@ -505,13 +506,13 @@ void WhiteListExport::onExport(CCObject *sender)
   }
 
   auto const backupDir =
-      Mod::get()->getSaveDir() / "backups";
+      blitz::paths::saveDir() / "backups";
 
   auto const backupFile =
       backupDir / backup::generateBackupFilename();
 
   auto directoryResult =
-      geode::utils::file::createDirectory(backupDir);
+      geode::utils::file::createDirectory(blitz::paths::toAsp(backupDir));
 
   if (directoryResult.isErr())
   {
@@ -525,7 +526,7 @@ void WhiteListExport::onExport(CCObject *sender)
   matjson::Value json = filtered;
 
   auto writeResult = geode::utils::file::writeStringSafe(
-      backupFile,
+      blitz::paths::toAsp(backupFile),
       json.dump(matjson::NO_INDENTATION));
 
   if (writeResult.isErr())
@@ -537,6 +538,6 @@ void WhiteListExport::onExport(CCObject *sender)
     return;
   }
 
-  geode::utils::file::openFolder(backupFile);
+  geode::utils::file::openFolder(blitz::paths::toAsp(backupFile));
   this->onClose(sender);
 }

@@ -1,4 +1,5 @@
 #include "BackupsLayer.hpp"
+#include "../../../../utils/paths.hpp"
 
 #include <algorithm>
 #include <fmt/chrono.h>
@@ -340,5 +341,5 @@ void BackupsLayer::onOpenFolder(CCObject *)
   std::error_code ec;
   std::filesystem::create_directories(dir, ec);
 
-  file::openFolder(dir);
+  file::openFolder(blitz::paths::toAsp(dir));
 }

@@ -1,10 +1,11 @@
 #include "../GlobalStore.hpp"
+#include "../../utils/paths.hpp"
 
 using namespace geode::prelude;
 
 std::filesystem::path GlobalStore::getProfilesDir() const
 {
-  return Mod::get()->getSaveDir() / "profiles";
+  return blitz::paths::saveDir() / "profiles";
 }
 
 std::filesystem::path GlobalStore::getProfilePath(
@@ -32,7 +33,7 @@ void GlobalStore::saveProfile(Profile const &profile) const
 
   matjson::Value json = profile;
   auto result = geode::utils::file::writeStringSafe(
-      getProfilePath(profile.id),
+      blitz::paths::toAsp(getProfilePath(profile.id)),
       json.dump(matjson::NO_INDENTATION));
 
   if (result.isErr())
@@ -64,7 +65,7 @@ void GlobalStore::saveProfileIndex() const
   matjson::Value json = profileIds;
 
   auto result = geode::utils::file::writeStringSafe(
-      getProfilesDir() / "index.json",
+      blitz::paths::toAsp(getProfilesDir() / "index.json"),
       json.dump(matjson::NO_INDENTATION));
 
   if (result.isErr())
@@ -87,8 +88,7 @@ GlobalStore::loadProfiles() const
 
   auto indexResult =
       geode::utils::file::readJson(
-          getProfilesDir() /
-          "index.json");
+          blitz::paths::toAsp(getProfilesDir() / "index.json"));
 
   if (indexResult.isErr())
   {
@@ -121,7 +121,7 @@ GlobalStore::loadProfiles() const
   {
     auto profileJsonResult =
         geode::utils::file::readJson(
-            getProfilePath(id));
+            blitz::paths::toAsp(getProfilePath(id)));
 
     if (profileJsonResult.isErr())
     {

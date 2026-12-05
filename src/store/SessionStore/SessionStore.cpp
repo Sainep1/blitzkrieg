@@ -1,4 +1,5 @@
 #include "SessionStore.hpp"
+#include "../../utils/paths.hpp"
 
 #include <fmt/chrono.h>
 
@@ -53,14 +54,14 @@ SessionStore::SessionStore()
 
 std::filesystem::path SessionStore::getPath() const
 {
-  return Mod::get()->getSaveDir() / "session.json";
+  return blitz::paths::saveDir() / "session.json";
 }
 
 // ! --- Storage --- !
 
 void SessionStore::load()
 {
-  auto result = file::readJson(getPath());
+  auto result = file::readJson(blitz::paths::toAsp(getPath()));
 
   // No log yet
   if (result.isErr())
@@ -99,7 +100,7 @@ void SessionStore::save() const
   json["nextId"] = m_nextId;
   json["attempts"] = attempts;
 
-  auto result = file::writeStringSafe(getPath(), json.dump(matjson::NO_INDENTATION));
+  auto result = file::writeStringSafe(blitz::paths::toAsp(getPath()), json.dump(matjson::NO_INDENTATION));
 
   if (result.isErr())
     log::error("Failed to save the session log: {}", result.unwrapErr());
@@ -146,13 +147,13 @@ void SessionStore::reset()
 
 geode::Result<std::filesystem::path> SessionStore::exportToFile() const
 {
-  const auto dir = Mod::get()->getSaveDir() / "session-logs";
+  const auto dir = blitz::paths::saveDir() / "session-logs";
 
   std::error_code ec;
   std::filesystem::create_directories(dir, ec);
 
   if (ec)
-    return geode::Err(fmt::format("Failed to create {}: {}", geode::utils::string::pathToString(dir), ec.message()));
+    return geode::Err(fmt::format("Failed to create {}: {}", blitz::paths::toString(dir), ec.message()));
 
   const auto now = std::time(nullptr);
   const auto name = "session-" + formatTime(now, "%Y%m%d-%H%M%S");
@@ -228,7 +229,7 @@ geode::Result<std::filesystem::path> SessionStore::exportToFile() const
 
   const auto textPath = dir / (name + ".txt");
 
-  if (auto result = file::writeStringSafe(textPath, text); result.isErr())
+  if (auto result = file::writeStringSafe(blitz::paths::toAsp(textPath), text); result.isErr())
     return geode::Err(result.unwrapErr());
 
   // ! --- JSON with everything --- !
@@ -242,7 +243,7 @@ geode::Result<std::filesystem::path> SessionStore::exportToFile() const
   json["exportedAt"] = now;
   json["attempts"] = attempts;
 
-  if (auto result = file::writeStringSafe(dir / (name + ".json"), json.dump()); result.isErr())
+  if (auto result = file::writeStringSafe(blitz::paths::toAsp(dir / (name + ".json")), json.dump()); result.isErr())
     return geode::Err(result.unwrapErr());
 
   return geode::Ok(textPath);

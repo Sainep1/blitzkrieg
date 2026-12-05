@@ -85,9 +85,9 @@ bool StartPosLayer::init()
   m_searchBar->setAnchorPoint({0, 0.5f});
   m_searchBar->ignoreAnchorPointForPosition(true);
   m_searchBar->setPosition({6, 0});
-  m_searchBar->setTextAlign(TextInputAlign::Left);
-  m_searchBar->getInputNode()->setLabelPlaceholderScale(0.70f);
-  m_searchBar->getInputNode()->setMaxLabelScale(0.70f);
+  m_searchBar->setAlignment(geode::Label::Alignment::Left);
+  m_searchBar->setPlaceholderScale(0.70f);
+  m_searchBar->setFontScale(0.70f);
   m_searchBar->setCallback([this](std::string val)
                            { m_query = val; });
   m_searchBar->setID("search-bar");
@@ -203,11 +203,10 @@ void StartPosLayer::loadLevels()
 
     levelsIdsString += std::to_string(id);
   }
-  auto gdStr = gd::string{levelsIdsString.data(), levelsIdsString.size()};
 
   auto glm = GameLevelManager::get();
   glm->m_levelManagerDelegate = this;
-  glm->getOnlineLevels(GJSearchObject::create(SearchType::Type26, gdStr));
+  glm->getOnlineLevels(GJSearchObject::create(SearchType::Type26, levelsIdsString));
 }
 
 void StartPosLayer::reload()
@@ -509,7 +508,7 @@ void StartPosLayer::keyBackClicked()
 void StartPosLayer::onExit()
 {
   if (m_searchBar)
-    m_searchBar->defocus();
+    m_searchBar->unfocus();
 
   auto glm = GameLevelManager::get();
 

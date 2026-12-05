@@ -1,4 +1,5 @@
 #include <fstream>
+#include "paths.hpp"
 #include <sstream>
 #include <utility>
 
@@ -53,7 +54,7 @@ void selectJsonFile(std::function<void(std::string)> callback)
             if (!path)
                 return;
 
-            auto content = readFileToString(*path);
+            auto content = readFileToString(blitz::paths::toStd(*path));
 
             if (content.empty())
             {

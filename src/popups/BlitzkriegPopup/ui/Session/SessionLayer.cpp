@@ -1,4 +1,5 @@
 #include "SessionLayer.hpp"
+#include "../../../../utils/paths.hpp"
 
 #include <algorithm>
 #include <fmt/chrono.h>
@@ -562,7 +563,7 @@ void SessionLayer::onExport(CCObject *)
   const auto path = result.unwrap();
 
   Notification::create("Session log exported", NotificationIcon::Success)->show();
-  file::openFolder(path.parent_path());
+  file::openFolder(blitz::paths::toAsp(path.parent_path()));
 }
 
 void SessionLayer::onReset(CCObject *)

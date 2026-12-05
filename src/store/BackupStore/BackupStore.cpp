@@ -1,4 +1,5 @@
 #include "BackupStore.hpp"
+#include "../../utils/paths.hpp"
 
 #include <algorithm>
 #include <fmt/chrono.h>
@@ -16,12 +17,12 @@ namespace
 
   std::filesystem::path getProfilesDir()
   {
-    return Mod::get()->getSaveDir() / "profiles";
+    return blitz::paths::saveDir() / "profiles";
   }
 
   std::string toString(std::filesystem::path const &path)
   {
-    return geode::utils::string::pathToString(path);
+    return blitz::paths::toString(path);
   }
 
   // Copies the files of a folder, not its subfolders
@@ -105,7 +106,7 @@ BackupStore *BackupStore::get()
 
 std::filesystem::path BackupStore::getDir() const
 {
-  return Mod::get()->getSaveDir() / "backups";
+  return blitz::paths::saveDir() / "backups";
 }
 
 // ! --- Create --- !
@@ -159,7 +160,7 @@ geode::Result<BackupInfo> BackupStore::create(BackupReason reason, std::string c
   meta["note"] = note;
   meta["profileNames"] = names;
 
-  if (auto result = file::writeStringSafe(path / META_FILE, meta.dump()); result.isErr())
+  if (auto result = file::writeStringSafe(blitz::paths::toAsp(path / META_FILE), meta.dump()); result.isErr())
     log::warn("Failed to write backup meta {}: {}", id, result.unwrapErr());
 
   info.size = getFolderSize(path);
@@ -211,7 +212,7 @@ std::vector<BackupInfo> BackupStore::list() const
     info.path = entry.path();
     info.id = toString(entry.path().filename());
 
-    if (auto meta = file::readJson(info.path / META_FILE); meta.isOk())
+    if (auto meta = file::readJson(blitz::paths::toAsp(info.path / META_FILE)); meta.isOk())
     {
       auto json = meta.unwrap();
 
