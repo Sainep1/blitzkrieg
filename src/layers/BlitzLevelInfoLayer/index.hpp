@@ -4,6 +4,7 @@
 #include "../../config.hpp"
 #include "../../serialization/startpos/index.hpp"
 #include "../../utils/ui/replacePracticeBarWithProgression.hpp"
+#include "../../utils/ui/addButtonToMenu.hpp"
 
 using namespace geode::prelude;
 

@@ -3,8 +3,12 @@
 void BlitzPauseLayer::customSetup()
 {
     PauseLayer::customSetup();
-    auto level = PlayLayer::get()->m_level;
-    auto leftMenu = this->getChildByID("left-button-menu");
+    auto playLayer = PlayLayer::get();
+    if (!playLayer)
+        return;
+
+    auto level = playLayer->m_level;
+    auto leftMenu = this->getChildByIDRecursive("left-button-menu");
 
     auto modCircleLogo = CCSprite::create("logo-circle.png"_spr);
     auto modBtn = CCMenuItemExt::createSpriteExtra(modCircleLogo, [this](auto)
@@ -13,8 +17,8 @@ void BlitzPauseLayer::customSetup()
     modBtn->m_baseScale = modBtn->getScale();
 
     modBtn->setID("blitzkrieg-button");
-    leftMenu->addChild(modBtn);
-    leftMenu->updateLayout();
+    auto winSize = CCDirector::sharedDirector()->getWinSize();
+    addButtonToMenu(this, leftMenu, modBtn, {36.f, winSize.height / 2.f});
 
     auto practiceModeBar = this->getChildByID("practice-progress-bar");
     auto practiceModeLabel = this->getChildByID("practice-mode-label");
@@ -32,6 +36,9 @@ void BlitzPauseLayer::onQuit(CCObject *sender)
 
 void BlitzPauseLayer::onPopup()
 {
-    const auto level = PlayLayer::get()->m_level;
-    BlitzkriegPopup::create(level)->show();
+    auto playLayer = PlayLayer::get();
+    if (!playLayer)
+        return;
+
+    BlitzkriegPopup::create(playLayer->m_level)->show();
 }

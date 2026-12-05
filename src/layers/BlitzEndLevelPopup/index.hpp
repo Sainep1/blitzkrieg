@@ -2,6 +2,7 @@
 
 #include "../../popups/BlitzkriegPopup/index.hpp"
 #include "../../utils/selectJsonFile.hpp"
+#include "../../utils/ui/addButtonToMenu.hpp"
 
 using namespace geode::prelude;
 

@@ -17,8 +17,8 @@ bool BlitzLevelInfoLayer::init(GJGameLevel *level, bool challenge)
     m_fields->m_startposBtn->setVisible(false);
 
     auto menu = this->getChildByIDRecursive("left-side-menu");
-    menu->addChild(m_fields->m_startposBtn);
-    menu->updateLayout();
+    auto winSize = CCDirector::sharedDirector()->getWinSize();
+    addButtonToMenu(this, menu, m_fields->m_startposBtn, {30.f, winSize.height / 2.f});
 
     replacePracticeBarWithProgression(utils::numToString(level->m_levelID.value()), practiceModeBar, practiceModeLabel, practiceModePercentage);
     loadStartPosLevel();
@@ -50,8 +50,8 @@ void BlitzLevelInfoLayer::loadStartPosLevel()
                                                m_fields->m_startPosSprite->setVisible(true);
                                                m_fields->m_startposBtn->setVisible(true);
 
-                                               auto menu = this->getChildByIDRecursive("left-side-menu");
-                                               menu->updateLayout();
+                                               if (auto menu = this->getChildByIDRecursive("left-side-menu"))
+                                                   menu->updateLayout();
                                            }
                                        }
                                        else

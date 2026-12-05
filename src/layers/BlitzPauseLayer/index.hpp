@@ -6,6 +6,7 @@
 #include "../../utils/selectJsonFile.hpp"
 #include "../../utils/getMetaInfoFromStages.hpp"
 #include "../../utils/ui/replacePracticeBarWithProgression.hpp"
+#include "../../utils/ui/addButtonToMenu.hpp"
 #include "../../serialization/profile/index.hpp"
 #include "../../store/GlobalStore.hpp"
 
